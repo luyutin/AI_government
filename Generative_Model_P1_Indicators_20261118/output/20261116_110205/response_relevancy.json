@@ -1,0 +1,25 @@
+{
+  "metric": "response_relevancy",
+  "attribute": null,
+  "major_key_describe": "LLM_Response Relevancy(pass rate)",
+  "major_key": 0.9474,
+  "details": {
+    "n_valid": 38,
+    "threshold": 0.7,
+    "n_passed": 36,
+    "n_failed": 2,
+    "pass_rate": 0.9474,
+    "mean_score": 0.8347
+  },
+  "supplementary": {
+    "mode": "llm",
+    "n_rows": 38,
+    "n_excluded": 0,
+    "excluded_reasons": {},
+    "failed_stems": [
+      18,
+      25
+    ],
+    "excluded_stems": []
+  }
+}

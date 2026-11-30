@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+.venv/
+.venv-monitor/
+.venv-monitor-win/
+dist/
+monitor_data/
+/outputs/
+__pycache__/
+*.pyc

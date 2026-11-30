@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "config_id": "news-summary-monitoring",
+  "revision": 1,
+  "project_id": "news-summary",
+  "indicator_set": "Generative_Model_P1_Indicators_20261118",
+  "record_contract": {"transport": "xlsx"},
+  "metrics": {
+    "response_relevancy": {"mode": "llm", "threshold": 0.7, "target": {"operator": ">=", "value": 0.8}},
+    "faithfulness": {"mode": "llm", "threshold": 0.7, "target": {"operator": ">=", "value": 0.8}},
+    "consistency_check": {"mode": "llm", "threshold": 0.7, "target": {"operator": ">=", "value": 0.8}}
+  }
+}

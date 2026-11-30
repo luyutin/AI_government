@@ -1,0 +1,64 @@
+{
+  "metric": "context_recall",
+  "attribute": null,
+  "major_key_describe": "LLM_RAG Context Recall(pass rate)",
+  "major_key": 0.0,
+  "details": {
+    "n_valid": 16,
+    "threshold": 0.7,
+    "n_passed": 0,
+    "n_failed": 16,
+    "pass_rate": 0.0,
+    "mean_score": 0.0104
+  },
+  "supplementary": {
+    "mode": "llm",
+    "n_rows": 38,
+    "n_excluded": 22,
+    "excluded_reasons": {
+      "缺值：ground_truth": 22
+    },
+    "failed_stems": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      15,
+      16,
+      20,
+      26,
+      30,
+      32,
+      34,
+      37
+    ],
+    "excluded_stems": [
+      1,
+      9,
+      11,
+      12,
+      13,
+      14,
+      17,
+      18,
+      19,
+      21,
+      22,
+      23,
+      24,
+      25,
+      27,
+      28,
+      29,
+      31,
+      33,
+      35,
+      36,
+      38
+    ]
+  }
+}

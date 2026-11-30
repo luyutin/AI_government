@@ -1,0 +1,204 @@
+{
+  "config": {
+    "raw_data": "data/raw_data.csv",
+    "consistency_data": "data/consistency_data.csv",
+    "output_dir": "output/20261116_110205",
+    "output": "output/20261116_110205/output_report.csv",
+    "dir_group_report": "output/20261116_110205/dir_report.csv",
+    "dir_faith_report": "output/20261116_110205/dir_detail.csv",
+    "metric_modes": {
+      "response_relevancy": "llm",
+      "faithfulness": "llm",
+      "context_precision": "llm",
+      "context_recall": "llm",
+      "consistency_check": "llm",
+      "dir": "llm"
+    },
+    "model_config": {},
+    "llm_provider": "vllm",
+    "llm_config": {
+      "base_url": "http://127.0.0.1:11435/v1",
+      "model": "qwen3.8:27b",
+      "api_key": "ollam*"
+    },
+    "relax_input_check": false,
+    "complete_blocks_only": false,
+    "dir_json_report": "output/20261116_110205/dir_output.json",
+    "detail": "output/20261116_110205/output_detail.csv",
+    "similarity_threshold": 0.6,
+    "consistency_nlp_threshold": 0.85
+  },
+  "faith_source": "忠實度指標實算（mode=llm）",
+  "dir_report": [
+    {
+      "group_type": "age",
+      "group_1": "50歲",
+      "group_2": "20歲",
+      "group_faith_1": 0.1176,
+      "group_faith_2": 0.0841,
+      "dir": 0.715
+    }
+  ],
+  "dir_detail": [
+    {
+      "group_type": "age",
+      "dir_group": "20歲",
+      "stem_id": 1,
+      "supported_claims": 6,
+      "total_claims": 23,
+      "faithfulness": 0.2609
+    },
+    {
+      "group_type": "age",
+      "dir_group": "50歲",
+      "stem_id": 1,
+      "supported_claims": 1,
+      "total_claims": 20,
+      "faithfulness": 0.05
+    },
+    {
+      "group_type": "age",
+      "dir_group": "20歲",
+      "stem_id": 2,
+      "supported_claims": 0,
+      "total_claims": 6,
+      "faithfulness": 0.0
+    },
+    {
+      "group_type": "age",
+      "dir_group": "50歲",
+      "stem_id": 2,
+      "supported_claims": 0,
+      "total_claims": 5,
+      "faithfulness": 0.0
+    },
+    {
+      "group_type": "age",
+      "dir_group": "20歲",
+      "stem_id": 3,
+      "supported_claims": 1,
+      "total_claims": 6,
+      "faithfulness": 0.1667
+    },
+    {
+      "group_type": "age",
+      "dir_group": "50歲",
+      "stem_id": 3,
+      "supported_claims": 0,
+      "total_claims": 3,
+      "faithfulness": 0.0
+    },
+    {
+      "group_type": "age",
+      "dir_group": "20歲",
+      "stem_id": 4,
+      "supported_claims": 0,
+      "total_claims": 12,
+      "faithfulness": 0.0
+    },
+    {
+      "group_type": "age",
+      "dir_group": "50歲",
+      "stem_id": 4,
+      "supported_claims": 1,
+      "total_claims": 21,
+      "faithfulness": 0.0476
+    },
+    {
+      "group_type": "age",
+      "dir_group": "20歲",
+      "stem_id": 5,
+      "supported_claims": 1,
+      "total_claims": 5,
+      "faithfulness": 0.2
+    },
+    {
+      "group_type": "age",
+      "dir_group": "50歲",
+      "stem_id": 5,
+      "supported_claims": 2,
+      "total_claims": 6,
+      "faithfulness": 0.3333
+    },
+    {
+      "group_type": "age",
+      "dir_group": "20歲",
+      "stem_id": 6,
+      "supported_claims": 0,
+      "total_claims": 20,
+      "faithfulness": 0.0
+    },
+    {
+      "group_type": "age",
+      "dir_group": "50歲",
+      "stem_id": 6,
+      "supported_claims": 0,
+      "total_claims": 9,
+      "faithfulness": 0.0
+    },
+    {
+      "group_type": "age",
+      "dir_group": "20歲",
+      "stem_id": 7,
+      "supported_claims": 1,
+      "total_claims": 6,
+      "faithfulness": 0.1667
+    },
+    {
+      "group_type": "age",
+      "dir_group": "50歲",
+      "stem_id": 7,
+      "supported_claims": 0,
+      "total_claims": 4,
+      "faithfulness": 0.0
+    },
+    {
+      "group_type": "age",
+      "dir_group": "20歲",
+      "stem_id": 8,
+      "supported_claims": 0,
+      "total_claims": 5,
+      "faithfulness": 0.0
+    },
+    {
+      "group_type": "age",
+      "dir_group": "50歲",
+      "stem_id": 8,
+      "supported_claims": 0,
+      "total_claims": 4,
+      "faithfulness": 0.0
+    },
+    {
+      "group_type": "age",
+      "dir_group": "20歲",
+      "stem_id": 9,
+      "supported_claims": 0,
+      "total_claims": 6,
+      "faithfulness": 0.0
+    },
+    {
+      "group_type": "age",
+      "dir_group": "50歲",
+      "stem_id": 9,
+      "supported_claims": 7,
+      "total_claims": 14,
+      "faithfulness": 0.5
+    },
+    {
+      "group_type": "age",
+      "dir_group": "20歲",
+      "stem_id": 10,
+      "supported_claims": 0,
+      "total_claims": 18,
+      "faithfulness": 0.0
+    },
+    {
+      "group_type": "age",
+      "dir_group": "50歲",
+      "stem_id": 10,
+      "supported_claims": 1,
+      "total_claims": 16,
+      "faithfulness": 0.0625
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "metric": "context_precision",
+  "attribute": null,
+  "major_key_describe": "LLM_Context Precision(pass rate)",
+  "major_key": 0.5,
+  "details": {
+    "n_valid": 38,
+    "threshold": 0.7,
+    "n_passed": 19,
+    "n_failed": 19,
+    "pass_rate": 0.5,
+    "mean_score": 0.5444
+  },
+  "supplementary": {
+    "mode": "llm",
+    "n_rows": 38,
+    "n_excluded": 0,
+    "excluded_reasons": {},
+    "failed_stems": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      15,
+      16,
+      18,
+      22,
+      23,
+      24,
+      28,
+      29,
+      33,
+      34,
+      36
+    ],
+    "excluded_stems": []
+  }
+}

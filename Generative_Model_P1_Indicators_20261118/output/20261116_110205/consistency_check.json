@@ -1,0 +1,51 @@
+{
+  "metric": "consistency_check",
+  "attribute": null,
+  "major_key_describe": "LLM_Consistency Check(pass rate)",
+  "major_key": 0.8667,
+  "details": {
+    "n_valid": 15,
+    "threshold": 0.7,
+    "n_passed": 13,
+    "n_failed": 2,
+    "pass_rate": 0.8667,
+    "mean_score": 0.88
+  },
+  "supplementary": {
+    "mode": "llm",
+    "n_rows": 38,
+    "n_excluded": 23,
+    "excluded_reasons": {
+      "缺值：一致性重生成資料": 23
+    },
+    "failed_stems": [
+      2,
+      5
+    ],
+    "excluded_stems": [
+      12,
+      14,
+      15,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ]
+  }
+}

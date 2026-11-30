@@ -1,0 +1,21 @@
+# 建置 wheel：python -m pip wheel . --no-deps -w dist/
+# 【約束】wheel 只含 generative_model_eval/ 套件。run_eval.py、.env.example、data/
+#         是使用者要改的設定與資料，仍隨交付包資料夾提供，不打進 wheel
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "generative-model-eval"
+version = "20261028"
+description = "RAG 評測引擎：五個逐題指標與公平性 DIR"
+requires-python = ">=3.11,<3.12"
+# 【約束】相依套件直接讀 requirements.txt，釘版只維護一處
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = ["generative_model_eval"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }

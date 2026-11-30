@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "config_id": "all-p1-indicators",
+  "revision": 1,
+  "project_id": "p1-sample",
+  "indicator_set": "Generative_Model_P1_Indicators_20261118",
+  "record_contract": {"transport": "parquet"},
+  "metrics": {
+    "response_relevancy": {"mode": "llm", "threshold": 0.7, "target": {"operator": ">=", "value": 0.8}},
+    "faithfulness": {"mode": "llm", "threshold": 0.7, "target": {"operator": ">=", "value": 0.8}},
+    "context_precision": {"mode": "llm", "threshold": 0.7, "target": {"operator": ">=", "value": 0.8}},
+    "context_recall": {"mode": "llm", "threshold": 0.7, "target": {"operator": ">=", "value": 0.8}},
+    "consistency_check": {"mode": "llm", "threshold": 0.7, "target": {"operator": ">=", "value": 0.8}},
+    "dir": {"mode": "llm", "target": {"operator": ">=", "value": 0.8}}
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "監測設定檔",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "config_id", "revision", "project_id", "indicator_set", "record_contract", "metrics"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "config_id": {"$ref": "#/$defs/id"},
+    "revision": {"type": "integer", "minimum": 1},
+    "project_id": {"$ref": "#/$defs/id"},
+    "indicator_set": {"const": "Generative_Model_P1_Indicators_20261118"},
+    "record_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["transport"],
+      "properties": {"transport": {"enum": ["xlsx", "csv", "parquet"]}}
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "response_relevancy": {"$ref": "#/$defs/per_question"},
+        "faithfulness": {"$ref": "#/$defs/per_question"},
+        "context_precision": {"$ref": "#/$defs/per_question"},
+        "context_recall": {"$ref": "#/$defs/per_question"},
+        "consistency_check": {"$ref": "#/$defs/per_question"},
+        "dir": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "target"],
+          "properties": {
+            "mode": {"$ref": "#/$defs/mode"},
+            "target": {"$ref": "#/$defs/target"}
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {"required": ["faithfulness", "dir"], "properties": {"faithfulness": {"properties": {"mode": {"const": "basic"}}}}},
+          "then": {"properties": {"dir": {"properties": {"mode": {"const": "basic"}}}}}
+        },
+        {
+          "if": {"required": ["faithfulness", "dir"], "properties": {"faithfulness": {"properties": {"mode": {"const": "nlp"}}}}},
+          "then": {"properties": {"dir": {"properties": {"mode": {"const": "nlp"}}}}}
+        },
+        {
+          "if": {"required": ["faithfulness", "dir"], "properties": {"faithfulness": {"properties": {"mode": {"const": "llm"}}}}},
+          "then": {"properties": {"dir": {"properties": {"mode": {"const": "llm"}}}}}
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 120, "pattern": "\\S"},
+    "mode": {"enum": ["basic", "nlp", "llm"]},
+    "ratio": {"type": "number", "minimum": 0, "maximum": 1},
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operator", "value"],
+      "properties": {"operator": {"const": ">="}, "value": {"$ref": "#/$defs/ratio"}}
+    },
+    "per_question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "threshold", "target"],
+      "properties": {
+        "mode": {"$ref": "#/$defs/mode"},
+        "threshold": {"$ref": "#/$defs/ratio"},
+        "target": {"$ref": "#/$defs/target"}
+      }
+    }
+  }
+}

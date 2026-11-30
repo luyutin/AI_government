@@ -1,0 +1,33 @@
+# 【安裝】本版交付的 PyTorch 建置為 2.8.0+cu126。兩步，順序不可對調（見 README §2.1）：
+#     pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu126
+#     pip install -r requirements.txt
+#   只執行第二步的話，pip 會改從 PyPI 取得其他建置的 torch，不是本版交付的建置。
+#   主機的 GPU 驅動須支援 CUDA 12.6 以上（nvidia-smi 表頭右上角的「CUDA Version」≥ 12.6）。
+#
+# basic / nlp 模式的 NLP 模型（BGE / NLI / Cross-Encoder）預設由 Hugging Face Hub 下載。
+# 若環境封鎖 Hugging Face，安裝後請依 README §2.4 將模型來源改指向內部路徑／內部鏡像。
+
+numpy==2.4.6
+pandas==3.0.5
+sentence-transformers==5.7.0
+torch==2.8.0
+transformers==5.14.1
+openai==2.53.0
+requests==2.34.2
+
+# Response Relevancy 的 llm 模式（DeepEval AnswerRelevancyMetric）。
+deepeval==4.3.2
+
+# 結果分析報告（summary_report.xlsx）的 Excel 寫出引擎；pandas 寫 .xlsx 必需。
+# 【約束】只有這一份報表用到，其餘三份報表仍是 CSV，不受本套件影響。
+openpyxl==3.1.5
+
+# 讀取 Parquet 格式的輸入檔（raw_data／consistency_data 可用 CSV 或 Parquet，見 README §3.1）。
+# 【約束】安裝後 pandas 的字串欄改用 pyarrow 儲存，CSV 的讀取路徑也會受影響，
+#         改動版本須重跑完整驗測。
+pyarrow==26.0.0
+
+# API 金鑰由 .env 匯入（見 .env.example 與 README §2.3）。
+# 【約束】未安裝時程式不會中止，改為沿用系統既有的環境變數；但客戶端若以
+#         .env 管理金鑰則為必要相依。授權：BSD-3-Clause。
+python-dotenv==1.2.2
